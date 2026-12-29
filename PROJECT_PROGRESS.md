@@ -1,5 +1,14 @@
 # Project Progress - SAM_Rhino_UI (2026-Q4)
 
+## Q4 release merged into master (SAM_Rhino_UI#16) - 2026-12-29
+
+- **PR/status:** [SAM_Rhino_UI#16](https://github.com/SAM-BIM/SAM_Rhino_UI/pull/16) merged into `master` at `d40655eaeb39f156c7d02bdefa6bb085291fd9e8` on 2026-12-29.
+- **Work:** promoted `release/2026-Q4` (`fd9fb4f552fba1c4b206b1f4578bae6810cbdadf`) into `master` with a merge commit. The merge tree equals the release tree.
+- **Decisions:** the release branch is `sow/2026-Q4` without the internal agent and continuity files; other internal-looking documentation is retained, and non-essential documentation housekeeping is deferred to Q1 (owner, 2026-12-29).
+- **Validation:** push-to-`master` runs on the merge commit: [Build (Windows) success](https://github.com/SAM-BIM/SAM_Rhino_UI/actions/runs/52555117608).
+- **Remaining gaps:** Not done, as instructed: installer, tags, publication, deployment, quarter freeze, Q1 bootstrap. `sow/2026-Q4` and `release/2026-Q4` are kept.
+- **Follow-up:** none for this merge. Installer, tags and publication remain a separate owner decision.
+
 ## CI build order fix closeout - 2026-12-29
 
 - SAM-BIM/SAM_Rhino_UI#15 merged into `sow/2026-Q4` as `f0317ab9f769f7ab88a3909d9750e835914b0a75` (head `dff7fcb84654a421e25f6111a15ae97fdfb56e97`).
