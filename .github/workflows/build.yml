@@ -97,6 +97,10 @@ jobs:
             # CS0234. Same slot as BuildAlls_v4.csproj uses locally. Needs only SAM and SAM_Mollier,
             # both already above.
             'SAM_Validation'
+            # SAM_UI references SAM_OpenStudio\build (Simulate > OpenStudio Simulation). Its libraries need
+            # SAM and SAM_SQLite; its benchmark needs SAM_Validation, above. Same order as SAM_UI's own CI.
+            'SAM_SQLite'
+            'SAM_OpenStudio'
             'SAM_Tas'
             'SAM_Excel'
             'SAM_GEM'
@@ -180,6 +184,10 @@ jobs:
             # CS0234. Same slot as BuildAlls_v4.csproj uses locally. Needs only SAM and SAM_Mollier,
             # both already above.
             'SAM_Validation'
+            # SAM_UI references SAM_OpenStudio\build (Simulate > OpenStudio Simulation). Its libraries need
+            # SAM and SAM_SQLite; its benchmark needs SAM_Validation, above. Same order as SAM_UI's own CI.
+            'SAM_SQLite'
+            'SAM_OpenStudio'
             'SAM_Tas'
             'SAM_Excel'
             'SAM_GEM'
@@ -194,15 +202,22 @@ jobs:
             $sln.FullName
           }
 
+          # The OpenStudio package targets refuse AnyCPU, so only SAM_OpenStudio is built x64.
+          function Get-PlatformArgs([string]$sln) {
+            if ((Split-Path $sln -Leaf) -eq 'SAM_OpenStudio.sln') { '/p:Platform=x64' }
+          }
+
           foreach ($sln in $solutions) {
             Write-Host "==> Restore: $sln"
-            & msbuild $sln /t:Restore @common
+            $platform = @(Get-PlatformArgs $sln)
+            & msbuild $sln /t:Restore @common @platform
             if ($LASTEXITCODE -ne 0) { throw "Restore failed: $sln" }
           }
 
           foreach ($sln in $solutions) {
             Write-Host "==> Rebuild: $sln"
-            & msbuild $sln /t:Rebuild @common
+            $platform = @(Get-PlatformArgs $sln)
+            & msbuild $sln /t:Rebuild @common @platform
             if ($LASTEXITCODE -ne 0) { throw "Build failed: $sln" }
           }
 
